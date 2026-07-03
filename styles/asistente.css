@@ -1,0 +1,419 @@
+/*==================================================
+ASISTENTE VIRTUAL - NOTARÍA SEGUNDA DE MEDELLÍN
+==================================================*/
+
+/*-------------------------
+BOTÓN FLOTANTE
+-------------------------*/
+
+.btn-asistente{
+
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    width: 68px;
+
+    height: 68px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #1f3f75;
+
+    color: #fff;
+
+    font-size: 28px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    cursor: pointer;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.25);
+
+    transition: .25s;
+
+    z-index: 99999;
+
+}
+
+.btn-asistente:hover{
+
+    transform: scale(1.08);
+
+    background:#2a5599;
+
+}
+
+.btn-asistente:active{
+
+    transform: scale(.96);
+
+}
+
+/*-------------------------
+VENTANA
+-------------------------*/
+
+.ventana-asistente{
+
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 45px;
+
+    width: 380px;
+
+    height: 620px;
+
+    background: #ffffff;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    display: flex;
+
+    flex-direction: column;
+
+    box-shadow: 0 18px 45px rgba(0,0,0,.30);
+
+    z-index: 99999;
+
+}
+
+.oculto{
+
+    display:none;
+
+}
+
+/*-------------------------
+CABECERA
+-------------------------*/
+
+.cabeceraAsistente{
+
+    background:#1f3f75;
+
+    color:white;
+
+    padding:15px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.tituloAsistente{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+}
+
+.tituloAsistente i{
+
+    font-size:30px;
+
+}
+
+.tituloAsistente h3{
+
+    margin:0;
+
+    font-size:18px;
+
+}
+
+.tituloAsistente span{
+
+    font-size:13px;
+
+    opacity:.85;
+
+}
+
+#btnCerrar{
+
+    width:38px;
+
+    height:38px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:transparent;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+#btnCerrar:hover{
+
+    background:rgba(255,255,255,.15);
+
+}
+
+/*-------------------------
+MENSAJES
+-------------------------*/
+
+.mensajesAsistente{
+
+    flex:1;
+
+    padding:18px;
+
+    overflow-y:auto;
+
+    background:#f4f6fb;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+/* Scroll */
+
+.mensajesAsistente::-webkit-scrollbar{
+
+    width:7px;
+
+}
+
+.mensajesAsistente::-webkit-scrollbar-thumb{
+
+    background:#c7cedb;
+
+    border-radius:20px;
+
+}
+
+/*-------------------------
+BURBUJAS
+-------------------------*/
+
+.mensaje{
+
+    max-width:82%;
+
+    padding:12px 16px;
+
+    border-radius:16px;
+
+    line-height:1.5;
+
+    font-size:15px;
+
+    word-break:break-word;
+
+    animation:aparecer .18s ease;
+
+}
+
+.bot{
+
+    align-self:flex-start;
+
+    background:white;
+
+    color:#222;
+
+    border-bottom-left-radius:6px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+
+}
+
+.usuario{
+
+    align-self:flex-end;
+
+    background:#1f3f75;
+
+    color:white;
+
+    border-bottom-right-radius:6px;
+
+}
+
+/*-------------------------
+ESCRIBIENDO
+-------------------------*/
+
+.escribiendo{
+
+    padding:10px 18px;
+
+    font-size:13px;
+
+    color:#666;
+
+    border-top:1px solid #ececec;
+
+    background:white;
+
+}
+
+/*-------------------------
+ENTRADA
+-------------------------*/
+
+.entradaAsistente{
+
+    display:flex;
+
+    align-items:flex-end;
+
+    gap:10px;
+
+    padding:15px;
+
+    background:white;
+
+    border-top:1px solid #ececec;
+
+}
+
+#inputAsistente{
+
+    flex:1;
+
+    resize:none;
+
+    min-height:48px;
+
+    max-height:140px;
+
+    border:none;
+
+    outline:none;
+
+    padding:12px 14px;
+
+    border-radius:14px;
+
+    background:#f3f5f9;
+
+    font-size:15px;
+
+    line-height:22px;
+
+    font-family:inherit;
+
+    overflow-y:auto;
+
+}
+
+#btnEnviar{
+
+    width:48px;
+
+    height:48px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#1f3f75;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    transition:.2s;
+
+}
+
+#btnEnviar:hover{
+
+    background:#2a5599;
+
+    transform:scale(1.05);
+
+}
+
+#btnEnviar:active{
+
+    transform:scale(.95);
+
+}
+
+/*-------------------------
+ANIMACIÓN
+-------------------------*/
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(10px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*-------------------------
+RESPONSIVE
+-------------------------*/
+
+@media (max-width:600px){
+
+    .ventana-asistente{
+
+        right:10px;
+
+        left:10px;
+
+        bottom:90px;
+
+        width:auto;
+
+        height:70vh;
+
+    }
+
+    .btn-asistente{
+
+        right:15px;
+
+        bottom:15px;
+
+    }
+
+}

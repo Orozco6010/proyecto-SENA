@@ -54,17 +54,6 @@ if (hero) {
 =       BOTÓN ASISTENTE VIRTUAL           =
 =========================================*/
 
-const btnAsistente = document.getElementById("btnAsistente");
-
-if(btnAsistente){
-
-    btnAsistente.addEventListener("click",()=>{
-
-        console.log("Asistente Virtual");
-
-    });
-
-}
 
 
 

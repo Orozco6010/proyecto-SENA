@@ -1,0 +1,117 @@
+<!-- ========================= -->
+<!-- ASISTENTE VIRTUAL -->
+<!-- ========================= -->
+
+<!-- Botón flotante -->
+<button
+    id="btnAsistente"
+    class="btn-asistente"
+    aria-label="Abrir asistente virtual"
+    title="Asistente Virtual">
+
+    <i class="fa-solid fa-comments"></i>
+
+</button>
+
+<!-- Ventana del asistente -->
+
+<div
+    id="ventanaAsistente"
+    class="ventana-asistente oculto">
+
+    <!-- Cabecera -->
+
+    <header class="cabeceraAsistente">
+
+        <div class="tituloAsistente">
+
+            <i class="fa-solid fa-robot"></i>
+
+            <div>
+
+                <h3>Asistente Virtual</h3>
+
+                <span>Notaría Segunda de Medellín</span>
+
+            </div>
+
+        </div>
+
+        <button
+            id="btnCerrar"
+            aria-label="Cerrar">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </header>
+
+    <!-- Conversación -->
+
+    <main
+        id="mensajesAsistente"
+        class="mensajesAsistente">
+
+        <div class="mensaje bot">
+
+            👋 ¡Hola!
+
+            <br><br>
+
+            Soy el asistente virtual de la Notaría Segunda de Medellín.
+
+            <br><br>
+
+            Puedo orientarte sobre:
+
+            <br><br>
+
+            • Registro Civil<br>
+            • Escrituración<br>
+            • Autenticaciones<br>
+            • Horarios<br>
+            • Ubicación<br>
+            • Contacto
+
+            <br><br>
+
+            ¿En qué puedo ayudarte?
+
+        </div>
+
+    </main>
+
+    <!-- Estado -->
+
+    <div
+        id="estadoEscribiendo"
+        class="escribiendo oculto">
+
+        El asistente está escribiendo...
+
+    </div>
+
+    <!-- Entrada -->
+
+    <footer class="entradaAsistente">
+
+        <textarea
+            id="inputAsistente"
+            placeholder="Escribe tu consulta..."
+            rows="1"
+            maxlength="500"
+            autocomplete="off"></textarea>
+
+        <button
+            id="btnEnviar"
+            aria-label="Enviar"
+            title="Enviar">
+
+            <i class="fa-solid fa-paper-plane"></i>
+
+        </button>
+
+    </footer>
+
+</div>
