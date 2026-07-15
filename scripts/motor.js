@@ -1,26 +1,66 @@
-function normalizarTexto(texto) {
-    return texto
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim();
-}
+//======================================================
+// MOTOR DEL ASISTENTE
+// Notaría Segunda de Medellín
+//======================================================
 
-function detectarIntencion(texto) {
-    const textoNormalizado = normalizarTexto(texto);
+const MotorAsistente = (()=>{
 
-    for (const categoria of RESPUESTAS_TODAS) {
-    for (const palabraClave of categoria.palabras) {
-    if (textoNormalizado.includes(normalizarTexto(palabraClave))) {
-        return categoria.respuesta;
-        }
+    function limpiar(texto){
+
+        return texto
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g,"")
+            .trim();
+
     }
-}
 
-  // Si no encontró ninguna coincidencia, usamos la respuesta desconocida
-    return RESPUESTAS_DESCONOCIDAS[0].respuesta;
-}
+    function respuestaDesconocida(){
 
-function obtenerRespuesta(texto) {
-    return detectarIntencion(texto);
-}
+        return RESPUESTAS_DESCONOCIDAS[0].respuesta;
+
+    }
+
+    function obtenerRespuesta(texto){
+
+        texto = limpiar(texto);
+
+        for(const categoria of RESPUESTAS){
+
+            for(const grupo of categoria){
+
+                const coincide = grupo.palabras.some(palabra=>{
+
+                    return texto.includes(
+                        limpiar(palabra)
+                    );
+
+                });
+
+                if(coincide){
+
+                    if(typeof grupo.respuesta==="function"){
+
+                        return grupo.respuesta(texto);
+
+                    }
+
+                    return grupo.respuesta;
+
+                }
+
+            }
+
+        }
+
+        return respuestaDesconocida();
+
+    }
+
+    return{
+
+        responder:obtenerRespuesta
+
+    }
+
+})();

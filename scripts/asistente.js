@@ -5,6 +5,12 @@
 
 function iniciarAsistente() {
 
+    if(window.asistenteInicializado){
+    return;
+}
+
+window.asistenteInicializado=true;
+
     const btnAsistente    = document.getElementById("btnAsistente");
     const ventanaAsistente = document.getElementById("ventanaAsistente");
     const btnCerrar       = document.getElementById("btnCerrar");
@@ -70,13 +76,42 @@ function iniciarAsistente() {
 }
 
 function responder(texto) {
+
     mostrarEscribiendo();
 
     setTimeout(() => {
-    const respuesta = obtenerRespuesta(texto);
-    ocultarEscribiendo();
-    agregarMensaje(respuesta, "bot");
-    }, 600);
+
+    try{
+
+        ocultarEscribiendo();
+
+        const respuesta = MotorAsistente.responder(texto);
+
+        console.log("Respuesta:", respuesta);
+
+        // Historial.agregar("bot", respuesta);
+
+        agregarMensaje(
+            respuesta,
+            "bot"
+        );
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+        ocultarEscribiendo();
+
+        agregarMensaje(
+            "Ha ocurrido un error interno.",
+            "bot"
+        );
+
+    }
+
+},500);
 }
 
 // Espera a que el DOM del asistente esté listo

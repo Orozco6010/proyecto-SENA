@@ -14,7 +14,9 @@ const RESPUESTAS_GENERALES = [
 Nuestro horario de atención es:
 
 Lunes a viernes: 8:00 a.m. a 5:00 p.m.
-Sábados: 8:00 a.m. a 12:00 p.m.
+<br>
+<br>
+Sábados Programados: 8:00 a.m. a 12:00 m.
 `
   },
   {
@@ -30,8 +32,14 @@ Sábados: 8:00 a.m. a 12:00 p.m.
     ],
     respuesta: `
 Nos encontramos ubicados en:
+<br>
+<br>
 
-Calle 9 #43B-71, Medellín.
+Calle 9 #43B-71, Medellín, Poblado.
+<br>
+<br>
+Una cuadra abajo del Parque, en el
+edificio kamelot
 `
   },
   {
